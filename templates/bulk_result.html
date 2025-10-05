@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bulk Resume Ranking Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 min-h-screen text-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 text-gray-100 px-6 py-4 flex justify-between items-center shadow-lg">
+        <div class="text-2xl font-bold text-green-400">Resume Screening Tool</div>
+        <div class="space-x-4">
+            <a href="/" class="hover:bg-gray-700 px-3 py-2 rounded-lg transition">Home</a>
+            <a href="/bulk" class="hover:bg-gray-700 px-3 py-2 rounded-lg transition">Rank Resumes in Bulk</a>
+        </div>
+    </nav>
+
+    <div class="p-10 max-w-5xl mx-auto">
+        <h1 class="text-3xl font-bold text-green-400 mb-6 text-center">Bulk Resume Ranking</h1>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-gray-800 rounded-lg shadow-xl overflow-hidden">
+                <thead class="bg-green-600 text-gray-100">
+                    <tr>
+                        <th class="py-3 px-6 text-left">Rank</th>
+                        <th class="py-3 px-6 text-left">Resume File</th>
+                        <th class="py-3 px-6 text-left">Predicted Category</th>
+                        <th class="py-3 px-6 text-left">ATS Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in results %}
+                    {% set rank = loop.index %}
+                    {% set total = loop.length %}
+                    {% if rank <= total * 0.33 %} 
+                        {% set row_class="bg-green-700/30 hover:bg-green-600/40" %}
+                    {% elif rank <= total * 0.66 %} 
+                        {% set row_class="bg-yellow-700/30 hover:bg-yellow-600/40" %}
+                    {% else %} 
+                        {% set row_class="bg-red-700/30 hover:bg-red-600/40" %}
+                    {% endif %}
+                    <tr class="border-b {{ row_class }}">
+                        <td class="py-3 px-6 font-medium">{{ rank }}</td>
+                        <td class="py-3 px-6">{{ res.filename }}</td>
+                        <td class="py-3 px-6">{{ res.prediction }}</td>
+                        <td class="py-3 px-6">{{ res.score }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-6">
+            <a href="/bulk"
+               class="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200">
+                Upload More Resumes
+            </a>
+        </div>
+    </div>
+  <!-- Footer -->
+  {% include 'footer.html' %}
+</body>
+
+</html>

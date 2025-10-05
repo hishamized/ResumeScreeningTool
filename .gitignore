@@ -1,0 +1,14 @@
+
+venv/
+
+
+nltk_data/
+nltk_data.zip
+
+
+resumeScreeningProject.zip
+
+
+__pycache__/
+*.pyc
+*.pyo

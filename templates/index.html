@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Screening Tool</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 min-h-screen text-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+    <div class="text-2xl font-bold">Resume Screening Tool</div>
+    <div class="space-x-4">
+      <a href="/" class="hover:bg-gray-700 px-3 py-2 rounded-lg transition">Home</a>
+      <a href="/bulk" class="hover:bg-gray-700 px-3 py-2 rounded-lg transition">Rank Resumes in Bulk</a>
+    </div>
+  </nav>
+
+  <!-- Main Form -->
+  <div class="flex items-center justify-center py-20">
+    <div class="bg-gray-800 shadow-lg rounded-xl p-10 max-w-lg w-full">
+      <h1 class="text-3xl font-bold text-center mb-8 text-green-400">Upload a Resume</h1>
+
+      <form id="resumeForm" action="/predict" method="POST" enctype="multipart/form-data" class="space-y-6">
+        <div>
+          <label for="resume" class="block text-gray-200 font-medium mb-2">Upload Resume (.pdf or .docx):</label>
+          <input type="file" name="resume" id="resume" accept=".pdf,.docx" required
+                 class="block w-full text-gray-100 bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-green-500 text-gray-900 font-semibold py-3 rounded-lg hover:bg-green-600 transition duration-200">
+          Analyze Resume
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- Footer -->
+  {% include 'footer.html' %}
+  <script>
+    
+    // File format and size validation
+    const form = document.getElementById('resumeForm');
+    form.addEventListener('submit', function(event) {
+      const fileInput = document.getElementById('resume');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("Please select a file.");
+        event.preventDefault();
+        return;
+      }
+
+      const allowedExtensions = ['pdf', 'docx'];
+      const fileExt = file.name.split('.').pop().toLowerCase();
+
+      if (!allowedExtensions.includes(fileExt)) {
+        alert("Invalid file type. Only PDF and DOCX are allowed.");
+        fileInput.value = ''; // clear invalid file
+        event.preventDefault();
+        return;
+      }
+
+      const maxSizeMB = 5; // Maximum file size in MB
+      const fileSizeMB = file.size / (1024 * 1024);
+
+      if (fileSizeMB > maxSizeMB) {
+        alert(`File is too large. Maximum allowed size is ${maxSizeMB} MB.`);
+        fileInput.value = ''; // clear large file
+        event.preventDefault();
+        return;
+      }
+    });
+  </script>
+
+</body>
+</html>

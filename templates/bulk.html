@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Bulk Resume Ranking</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 min-h-screen text-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 text-gray-100 px-6 py-4 flex justify-between items-center shadow-lg">
+    <div class="text-2xl font-bold text-green-400">Resume Screening Tool</div>
+    <div class="space-x-4">
+      <a href="/" class="hover:bg-gray-700 px-3 py-2 rounded-lg transition">Home</a>
+      <a href="/bulk" class="hover:bg-gray-700 px-3 py-2 rounded-lg transition">Rank Resumes in Bulk</a>
+    </div>
+  </nav>
+
+  <!-- Main Form -->
+  <div class="flex items-center justify-center py-16">
+    <div class="bg-gray-800 shadow-xl rounded-2xl p-10 max-w-3xl w-full space-y-6">
+      <h1 class="text-3xl font-bold text-center text-green-400">Upload Multiple Resumes</h1>
+
+      <form action="/bulk_predict" method="POST" enctype="multipart/form-data" class="space-y-4" onsubmit="return validateFile()">
+        <div class="relative">
+  <!-- Hidden file input -->
+  <input type="file" id="resumes" name="resumes" multiple required
+         class="hidden" onchange="updateFileName()">
+
+  <!-- Custom button -->
+  <label for="resumes"
+         class="block w-full text-center cursor-pointer bg-green-500 hover:bg-green-600 text-gray-900 font-semibold py-3 rounded-lg transition duration-200">
+    Select Resumes
+  </label>
+
+  <!-- Display selected files -->
+  <p id="fileNames" class="mt-2 text-gray-200 text-sm"></p>
+</div>
+        
+        <button type="submit"
+                class="w-full bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-700 transition duration-200">
+          Rank Resumes
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- Footer -->
+  {% include 'footer.html' %}
+  <script>
+    function updateFileName() {
+  const input = document.getElementById('resumes');
+  const fileNames = Array.from(input.files).map(f => f.name).join(', ');
+  document.getElementById('fileNames').textContent = fileNames;
+}
+    function validateFile() {
+      const input = document.getElementById('resumes');
+      const files = input.files;
+
+      if (!files.length) {
+        alert('Please select at least one file.');
+        return false;
+      }
+
+      const maxSizeMB = 5; // Maximum file size per file
+      const allowedExtensions = ['pdf', 'docx'];
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const ext = file.name.split('.').pop().toLowerCase();
+        const sizeMB = file.size / (1024 * 1024);
+
+        if (!allowedExtensions.includes(ext)) {
+          alert(`File "${file.name}" has invalid type. Only PDF and DOCX allowed!`);
+          input.value = ''; // clear invalid files
+          return false;
+        }
+
+        if (sizeMB > maxSizeMB) {
+          alert(`File "${file.name}" is too large. Maximum allowed size is ${maxSizeMB} MB.`);
+          input.value = ''; // clear large files
+          return false;
+        }
+      }
+
+      return true; // all files valid
+    }
+  </script>
+
+</body>
+</html>
